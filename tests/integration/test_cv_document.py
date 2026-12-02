@@ -54,7 +54,8 @@ def test_unconfirmed_facts_never_reach_the_cv(settings, sessions):
         store.seed()                       # RoboDK etc. stay INFERRED
         ctx = context_from(settings, s)
         cv, _ = doc.compose(load_content(settings.config_dir), analyze("CV Robotics Engineer", ctx), store.confirmed())
-    assert "RoboDK" not in str(cv) and "Hackathon" not in str(cv)
+    # the watsonx.ai hackathon win is on the ESSEC CV (1 Dec 2026); the seeded, unconfirmed wording never appears
+    assert "RoboDK" not in str(cv) and "AI Innovation Hackathon" not in str(cv)
 
 
 def test_dates_and_sections_checks(settings, ctx):

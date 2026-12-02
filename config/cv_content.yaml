@@ -1,4 +1,5 @@
-# CV content, taken verbatim from the candidate's own CV (21 Oct 2026).
+# CV content, taken verbatim from the candidate's own CV (21 Oct 2026), updated on 1 Dec 2026 from his ESSEC CV
+# (CV_ESSEC_Ilyess_Assadi_2027.pdf, the new reference: figures, entrepreneurship, certifications, associations).
 # Tailoring only selects the headline variant, orders bullets and skills by relevance to the
 # listing, and keeps everything else as written here. Nothing is generated.
 
@@ -53,9 +54,12 @@ labels:
 experiences:
   - org: "Air France Industries -- KLM Engineering & Maintenance"
     dates: "Sep 2024 -- Present"
-    role: "Engineering Apprentice -- Equipment Engineering"
+    role: "Methods Engineering Apprentice"
     location: "Paris, France"
     bullets:
+      - {text: "Centralized 257 aircraft part references and brought the A350 maintenance database to 96% completion.", tags: [data, database, maintenance, mro, aircraft, aerospace, quality, reliability, process, improvement, engineering, operations, industrial, analysis, kpi, productivity]}
+      - {text: "Designed an AI prototype that summarizes maintenance reports; pilot case of about 76 part removals that initially took 3 to 4 days of manual work.", tags: [ai, artificial, intelligence, automation, maintenance, mro, prototype, productivity, efficiency, llm, genai, process, python, data, engineering, industrial, cost, reduction]}
+      - {text: "Automated data comparisons to make analyses more reliable and reduce manual checks.", tags: [automation, data, analysis, quality, reliability, efficiency, process]}
       - {text: "Develop AI-enabled tools and automated workflows to improve operational efficiency, data reliability and decision-making.", tags: [ai, artificial, intelligence, automation, data, tools, efficiency, productivity]}
       - {text: "Analyze operational data, monitor performance indicators and collaborate with stakeholders to identify improvement opportunities and deliver practical solutions.", tags: [data, analysis, stakeholder, kpi, solution, customer]}
       - {text: "Automate the consolidation of aircraft equipment data across fleets with Python and Power Query, giving engineering teams reliable inputs for maintenance decisions.", tracks: [industry, product], tags: [automation, python, data, maintenance, mro, repair, aircraft, equipment, database, capacity, forecast, engine]}
@@ -68,6 +72,8 @@ experiences:
       - {text: "Conducted B2B customer outreach through prospecting calls and email campaigns, identifying business needs and presenting tailored digital solutions.", tags: [b2b, sales, outreach, prospecting, customer, discovery, solution]}
       - {text: "Developed a SaaS booking solution for driving schools, including lead tracking and prospect management tools to structure the sales process.", tags: [saas, product, crm, pipeline, sales, lead]}
       - {text: "Engaged industrial decision-makers on an AI-powered recruitment solution, discussing technical integration, business requirements and pricing considerations.", tags: [ai, artificial, intelligence, industrial, enterprise, technical, integration, pricing, stakeholder, customer, demo]}
+      - {text: "Managed two products, Time2Drive (driving schools) and Resum'EYE (recruitment), including talks with LGM on client-tool integration and pricing.", tags: [product, management, saas, ai, integration, pricing, customer, roadmap]}
+      - {text: "Presented Resum'EYE to business decision-makers at the Syntec-Ingenierie AI Cafe.", tags: [presentation, pitch, ai, stakeholder, demo, sales, enterprise]}
   - org: "Amundi Asset Management"
     max_bullets: 1
     dates: "Jul 2023 -- Aug 2023"
@@ -81,16 +87,26 @@ experiences:
     role: "Industrial Engineering Apprentice"
     location: "Le Bourget, France"
     bullets:
-      - {text: "Collaborated with technical teams to improve industrial processes and developed a test bench supporting equipment reliability and operational performance.", tags: [industrial, technical, process, engineering, robotics]}
+      - {text: "Designed a test device to verify the electrical connections of industrial equipment, working with technical teams on process reliability.", tags: [industrial, technical, process, engineering, robotics, electrical, test, quality, reliability]}
       - {text: "Supported industrial logistics and inventory management, applying 5S methods to organize workstations and industrial resources.", tracks: [industry], tags: [5s, logistics, inventory, manufacturing, operations, productivity, workplace, organization, improvement, continuous]}
 
 max_projects: 2
 projects:
-  - name: "Vinc'IA -- Conferences & Partnerships"
+  - name: "Vinc'IA -- Head of Events & Conferences (since 2026)"
     tracks: [business, product, international]
     tags: [partnerships, business, development, outreach, events, ai, go-to-market]
     bullets:
-      - {text: "Led speaker outreach and partnership development for AI-focused masterclasses, engaging technology professionals and coordinating events attracting over 140 registrations."}
+      - {text: "Programmed 4 AI masterclasses with over 160 registrations, leading speaker outreach and coordination."}
+  - name: "ESILV x IBM watsonx.ai Hackathon -- Winner"
+    tracks: [industry, product]
+    tags: [ai, artificial, intelligence, hackathon, ibm, watsonx, prediction, industrial, performance, data, machine, learning, genai]
+    bullets:
+      - {text: "Won the ESILV IBM watsonx.ai hackathon with a model predicting industrial performance."}
+  - name: "Cobot UR5e -- Team Lead, ESILV"
+    tracks: [industry, product]
+    tags: [robotics, cobot, ur5e, automation, team, lead, project, industrial, manufacturing]
+    bullets:
+      - {text: "Led a student team automating a digital dental-scan process with a UR5e collaborative robot."}
   - name: "Predictive Maintenance Lab -- Jet Engine Remaining Useful Life"
     tracks: [industry, product]
     tags: [ai, artificial, intelligence, machine, learning, predictive, maintenance, engine, jet, aerospace, aircraft, reliability, forecast, data, python, cost]
@@ -106,23 +122,34 @@ projects:
     tags: [ai, artificial, intelligence, machine, learning, condition, monitoring, anomaly, quality, sensor, edge, iiot, maintenance, reliability]
     bullets:
       - {text: "Designed a streaming condition-monitoring pipeline with four anomaly detectors, evaluated on real bearing (Paderborn) and compressor (MetroPT-3) data with measured inference latency."}
-  - name: "Medical'IA -- AI Entrepreneurship Project"
-    tags: [ai, product, startup, healthcare, medtech, presentation, stakeholder]
+  - name: "Medical'IA -- Founder (2024 -- 2026)"
+    tags: [ai, product, startup, healthcare, medtech, presentation, stakeholder, data, public]
     bullets:
-      - {text: "Led a multidisciplinary team developing an AI-driven healthcare accessibility solution; presented the project to institutional stakeholders and received an AI Startup of the Year distinction."}
+      - {text: "Built MediScore, a prototype mapping access to healthcare from public data, with the City of Nanterre as pilot client; admitted to the Tremplin Maroc 17 program, presented to the French Ministry of Health, and distinguished as AI Startup of the Year (Hauts-de-Seine)."}
+  - name: "ETHGlobal Cannes -- VOUCH (De Vinci Blockchain)"
+    tracks: [product, business]
+    tags: [blockchain, ethereum, web3, hackathon, product, prototype, fintech, crypto]
+    bullets:
+      - {text: "Built VOUCH at ETHGlobal Cannes (April 2026), a prototype rating website reliability through human validation and ETH-backed commitment."}
+  - name: "Athletics -- Regional Official & Coach"
+    tracks: [business, international]
+    tags: [sport, volunteering, events, olympics, international, leadership, teamwork]
+    bullets:
+      - {text: "Official at the 2023 World Para Athletics Championships and volunteer at the Paris 2024 Olympic Games."}
 
 education:
   - school: "ESILV -- Graduate School of Engineering"
     dates: "Sep 2024 -- Aug 2027"
-    degree: "Engineering Degree -- Industry 4.0 & Robotics"
+    degree: "Engineering Degree (apprenticeship) -- Major in Industry & Robotics"
   - school: "University Institute of Technology -- Paris-Saclay University"
     dates: "Sep 2022 -- Jul 2024"
-    degree: "Bachelor of Technology -- Industrial Engineering & Maintenance"
+    degree: "Two years of Bachelor of Technology (BUT) -- Industrial Engineering & Maintenance; second year as an apprentice at Airbus Helicopters"
 
 skills:
   "Sales & Customer Growth": [Business Development, Customer Outreach, Client Relationship Management, Consultative Selling, CRM, Lead Generation, Stakeholder Engagement]
-  "Analytics & Technology": [Data Analysis, KPI Monitoring, Process Automation, Python, Power Query, SQL (Academic Coursework), AI Tools, Microsoft Excel, Digital Solutions, SaaS]
-  "Languages": ["French (Native)", "English (TOEIC 945/990)", "Spanish (Academic)", "Dutch (Beginner)"]
+  "Analytics & Technology": [Data Analysis, KPI Monitoring, Process Automation, Python, R, Power Query, SAP BI, n8n, Git/GitHub, 3DEXPERIENCE, SQL (Academic Coursework), AI Tools, Microsoft Excel, Digital Solutions, SaaS]
+  "Certifications": ["IBM Enterprise Design Thinking Practitioner", "Schneider Electric Global Student Experience (Sales & Marketing)", "Databricks Fundamentals"]
+  "Languages": ["French (Native)", "English (TOEIC 945/990)", "Moroccan Arabic (Advanced)", "Spanish (Academic)", "Dutch (Beginner)"]
 # Languages keep the written order (never re-ranked).
 fixed_order_skills: [Languages]
 
@@ -140,7 +167,7 @@ tracks:
   international:
     headline: "BUSINESS DEVELOPMENT | INTERNATIONAL BUSINESS | PARTNERSHIPS"
     summary: >-
-      Final-year engineering student at ESILV (Industry 4.0 & Robotics) combining industrial experience,
+      Final-year engineering student at ESILV (Industry & Robotics) combining industrial experience,
       entrepreneurship and business development. Engineering apprentice at Air France Industries -- KLM
       Engineering & Maintenance; co-founder of Nexya Agency, prospecting B2B clients and presenting digital and
       AI solutions to decision-makers; in charge of conferences and partnerships at Vinc'IA. Now building a
@@ -152,14 +179,14 @@ tracks:
     skills:
       "Business & Partnerships": [Business Development, Lead Generation, Customer Outreach, Client Relationship Management, Consultative Selling, CRM, Partnership Outreach, Stakeholder Engagement, Event Organization, Public Speaking]
       "Engineering & Analysis": [Project Coordination, Process Improvement, Data Analysis, KPI Monitoring, Process Automation, Python, Microsoft Excel]
-      "Languages": ["French (Native)", "English (TOEIC 945/990)", "Spanish (Academic)", "Dutch (Beginner)"]
+      "Languages": ["French (Native)", "English (TOEIC 945/990)", "Moroccan Arabic (Advanced)", "Spanish (Academic)", "Dutch (Beginner)"]
   product:
     summary: >-
-      Final-year engineering student in Industry 4.0 & Robotics at ESILV and engineering apprentice at
+      Final-year engineering student in Industry & Robotics at ESILV and engineering apprentice at
       Air France Industries -- KLM Engineering & Maintenance, building data and AI-enabled tools that support
       operational decisions. Co-founder of Nexya Agency, taking SaaS and AI solutions
-      from customer needs to working product, and lead of Medical'IA, an AI healthcare project distinguished as
-      AI Startup of the Year. Combines technical depth (Python, data analysis, process automation, machine
+      from customer needs to working product, and founder of Medical'IA (MediScore, piloted with the City of
+      Nanterre; AI Startup of the Year, Hauts-de-Seine). Winner of the ESILV IBM watsonx.ai hackathon. Combines technical depth (Python, data analysis, process automation, machine
       learning projects) with customer engagement and clear communication to non-technical stakeholders.
     labels: {projects: PROJECTS}
     experience_order: ["Air France Industries -- KLM Engineering & Maintenance", "Nexya Agency", "Amundi Asset Management", "Airbus Helicopters"]
@@ -168,20 +195,20 @@ tracks:
       "Product & Data": [AI Product Prototyping, Data Analysis, Process Automation, KPI Monitoring, Stakeholder Communication, Project Leadership, Public Speaking]
       "Technology": [Python, Power Query, SQL (Academic Coursework), Microsoft Excel, Machine Learning, AI Tools, SaaS]
       "Business": [Business Development, Customer Outreach, CRM, Partnership Outreach, Lead Generation]
-      "Languages": ["French (Native)", "English (TOEIC 945/990)", "Spanish (Academic)", "Dutch (Beginner)"]
+      "Languages": ["French (Native)", "English (TOEIC 945/990)", "Moroccan Arabic (Advanced)", "Spanish (Academic)", "Dutch (Beginner)"]
   industry:
     summary: >-
-      Final-year engineering student in Industry 4.0 & Robotics at ESILV and engineering apprentice at
+      Final-year engineering student in Industry & Robotics at ESILV and engineering apprentice at
       Air France Industries -- KLM Engineering & Maintenance, a leading aircraft MRO provider. Background in
       industrial engineering and maintenance (Lean Management Yellow Belt), with hands-on experience in maintenance data analysis, process
       improvement, KPI monitoring and the automation of engineering workflows with Python. Builds AI and
-      predictive maintenance projects, and brings a structured, data-driven approach to quality, productivity
-      and cost.
+      predictive maintenance projects (winner of the ESILV IBM watsonx.ai hackathon), and brings a structured,
+      data-driven approach to quality, productivity and cost.
     # Used instead of `summary` when the listing is mostly about supply chain or logistics.
     summary_variants:
       - when: "supply chain|logistics|inventory|demand|backlog|order management|warehouse|planning"
         text: >-
-          Final-year engineering student in Industry 4.0 & Robotics at ESILV and engineering apprentice at
+          Final-year engineering student in Industry & Robotics at ESILV and engineering apprentice at
           Air France Industries -- KLM Engineering & Maintenance. Background in industrial engineering, with
           hands-on experience in industrial logistics and inventory management at Airbus Helicopters (Lean
           Management Yellow Belt, 5S), data analysis and KPI monitoring, and the automation of data workflows
@@ -192,5 +219,5 @@ tracks:
     max_bullets: {"Air France Industries -- KLM Engineering & Maintenance": 3, "Airbus Helicopters": 2, "Nexya Agency": 1}
     skills:
       "Industrial Engineering": [Lean Management (Yellow Belt), Continuous Improvement, Process Improvement, 5S, Maintenance Data Analysis, MRO, KPI Monitoring, Cost Optimization, Inventory Management, Industrial Logistics, 3D Printing, Technical Project Management]
-      "Data & AI": [Python, Power Query, SQL (Academic Coursework), Microsoft Excel, Data Analysis, Process Automation, Machine Learning, AI Tools]
-      "Languages": ["French (Native)", "English (TOEIC 945/990)", "Spanish (Academic)", "Dutch (Beginner)"]
+      "Data & AI": [Python, R, Power Query, SAP BI, 3DEXPERIENCE, SQL (Academic Coursework), Microsoft Excel, Data Analysis, Process Automation, Machine Learning, AI Tools]
+      "Languages": ["French (Native)", "English (TOEIC 945/990)", "Moroccan Arabic (Advanced)", "Spanish (Academic)", "Dutch (Beginner)"]

@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from summer_hunter.collectors.ashby import AshbyCollector
 from summer_hunter.collectors.base import CollectContext, Collector
 from summer_hunter.collectors.career_pages import CareerPageCollector
+from summer_hunter.collectors.capstage import CapStageCollector
 from summer_hunter.collectors.greenhouse import GreenhouseCollector
 from summer_hunter.collectors.lever import LeverCollector
 from summer_hunter.collectors.linkedin_alerts import LinkedInAlertsCollector
@@ -132,6 +133,8 @@ class Hunter:
             elif ats == "career_page" and c.get("urls"):
                 out.append(CareerPageCollector(c["name"], c["urls"]))
         s = self.settings
+        if (s.preferences.get("feeds") or {}).get("capstage", True):
+            out.append(CapStageCollector())
         imap = {"host": s.imap_host, "user": s.imap_user, "password": s.imap_password, "folder": s.imap_folder} \
             if s.imap_host and s.imap_user and s.imap_password else None
         out.append(LinkedInAlertsCollector(s.linkedin_alerts_dir, imap))

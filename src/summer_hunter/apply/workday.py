@@ -61,7 +61,7 @@ ROLE_BY_LABEL = [(r"^(legal )?(first|given) name(\(s\)|s)?$", "first_name"),
                  (r"^(legal )?((last|family) name(\(s\)|s)?|surname)$", "last_name"),
                  (r"^(full |legal )?name$", "full_name"), (r"^e-?mail( address)?$", "email"),
                  (r"^address line 1$", "address_line1"), (r"^city$", "city"),
-                 (r"^(postal|zip)( code)?$", "postal_code"), (r"^country( ?/ ?(territory|region))?$", "country"),
+                 (r"^(postal|zip)( code)?$", "postal_code"), (r"^(department|state|province|region|county)$", "region"), (r"^country( ?/ ?(territory|region))?$", "country"),
                  (r"^phone device type$", "phone_device"), (r"^country phone code$", "phone_country"),
                  (r"^phone number$", "phone_national"), (r"^linkedin( profile| url)?$", "linkedin"),
                  (r"^(today'?s date|date)$", "today")]
@@ -70,6 +70,11 @@ NOT_MINE = re.compile(r"referr|employer|birth|education|school|authori|emergency
 CONSENT = re.compile(r"(privacy|data protection|personal data|data processing|privacy notice|privacy policy)", re.I)
 ATTESTS = re.compile(r"certif|attest|confirm that|understand that|accurate|true|correct|complete|eligib|terms", re.I)
 CONSENT_VERB = re.compile(r"\b(agree|acknowledge|consent|accept)", re.I)
+# "I have read and accept the terms and conditions" (and the privacy policy): accepted by the user for every
+# application on 28 Nov 2026 (standing.accept_terms). Anything that certifies facts stays asked (ATTESTS minus terms).
+TERMS = re.compile(r"\b(agree|consent|accept)\w*\b.{0,60}\bterms (and|&) conditions\b|\bterms (and|&) conditions\b.{0,40}"
+                   r"\b(agree|consent|accept)", re.I)
+FACT_ATTESTS = re.compile(r"certif|attest|confirm that|accurate|\btrue\b|correct|complete|eligib", re.I)
 SUBMIT_TEXT = re.compile(r"\bsubmit\b", re.I)
 
 COLLECT_JS = r"""() => {
@@ -270,6 +275,9 @@ def resolve(f: WDField, known: dict[str, Any], who: ans.Applicant, cfg: dict[str
             return a
     if kind == "checkbox" and CONSENT.search(f.label) and CONSENT_VERB.search(f.label) and not ATTESTS.search(f.label):
         a.value, a.source = True, ans.RULE         # data-processing consent only; any attestation is asked
+    elif (kind == "checkbox" and (cfg.get("standing") or {}).get("accept_terms") and TERMS.search(f.label)
+          and not FACT_ATTESTS.search(f.label)):
+        a.value, a.source, a.note = True, ans.RULE, "CGU acceptées (règle du 28/11)"
     return a
 
 
@@ -669,8 +677,14 @@ def _sign_in(d: Driver, email: str, password: str) -> str:
         d.wait_any(["signInSubmitButton"])
     if not d.aid("signInSubmitButton").count():
         return "error"
-    d.aid("email").first.fill(email)
-    d.aid("password").first.fill(password)
+    d.wait(800)                                       # the form re-renders once and clears early input
+    for name, value in (("email", email), ("password", password)):
+        box = d.aid(name).first
+        box.fill(value)
+        if box.input_value() != value:               # React did not take it: type it like a person
+            box.click()
+            box.press("ControlOrMeta+a")
+            box.type(value, delay=20)
     d.click("signInSubmitButton")
     d.wait(3000)
     for _ in range(20):                              # the next page renders late; judge only once it is there

@@ -28,10 +28,10 @@ applicant:
   notice: "Available from April 2027; the internship is part of my engineering degree."
   # Workday asks a postal address. Unknown on 22 Nov 2026: asked once on Telegram, then remembered
   # (data/apply/memory.json). Fill these to skip the question.
-  address_line1: null
-  city: "Paris"
-  postal_code: null
-  region: null
+  address_line1: "25 rue Marius Aufan"   # given by the user on 28 Nov 2026
+  city: "Levallois-Perret"
+  postal_code: "92300"
+  region: "Hauts-de-Seine"            # French département (Workday "Department" / region fields)
   phone_device: "Mobile"
   phone_country: "France (+33)"
 
@@ -39,6 +39,7 @@ applicant:
 standing:
   outside_eu_work: no_yes       # outside EU/EEA/CH: not authorized to work yet, needs sponsorship ("ask" to be asked)
   employers: [Air France, KLM, Airbus, Amundi, Nexya]   # "have you worked for X?": Yes only for these (CV)
+  accept_terms: true            # "I have read and accept the terms and conditions" boxes (never fact attestations)
 
 # Rules on the question label, first match wins. `pick`: option patterns tried in order (selects).
 # `text`: the answer for free text. `ask: true`: never guessed, always asked to the user.

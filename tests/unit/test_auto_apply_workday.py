@@ -39,7 +39,10 @@ def test_resolve_fields() -> None:
     assert r(_f("First Name", fid="legalNameSection_firstName")).value == "Ilyess"
     assert r(_f("Phone Number", fid="phone-number")).value == "612345678"
     assert r(_f("Phone Device Type", "select", ["Mobile", "Home"], fid="phone-device-type")).value == "Mobile"
-    assert r(_f("Address Line 1", fid="addressSection_addressLine1")).missing          # unknown: asked
+    no_addr = {**CFG, "applicant": {**(CFG.get("applicant") or {}), "address_line1": None}}
+    assert workday.resolve(_f("Address Line 1", fid="addressSection_addressLine1"), {}, who, no_addr, ["FR"],
+                           "Acme").missing                                                # unknown: asked
+    assert r(_f("Department", "select", ["Paris", "Hauts-de-Seine"])).value == "Hauts-de-Seine"
     assert r(_f("Address Line 1", fid="addressSection_addressLine1"), {"address line 1": "1 rue X"}).value == "1 rue X"
     assert r(_f("Middle Name", fid="legalNameSection_middleName")).missing
     assert r(_f("Will you require visa sponsorship to work in France?", "select", ["Yes", "No"])).value == "No"
@@ -242,3 +245,13 @@ def test_degree_and_years_come_from_profile_not_model():
     y = wd.WDField(idx="2", id="lastYearAttended", label="To (Actual or Expected)", required=True, kind="date",
                    value="", options=[])
     assert wd.resolve(y, {}, who, cfg, [], "NVIDIA").value == "2027"
+
+
+def test_terms_box_accepted_but_attestations_still_asked() -> None:
+    who = A.Applicant(HEADER, CFG)
+    cfg = {**CFG, "standing": {**(CFG.get("standing") or {}), "accept_terms": True}}
+    r = lambda label: workday.resolve(_f(label, "checkbox"), {}, who, cfg, ["FR"], "Acme")  # noqa: E731
+    assert r("Yes, I have read and consent to the terms and conditions.").value is True
+    assert r("I certify that the information provided is true and I accept the terms and conditions").missing
+    off = {**cfg, "standing": {"accept_terms": False}}
+    assert workday.resolve(_f("I accept the terms and conditions", "checkbox"), {}, who, off, ["FR"], "Acme").missing

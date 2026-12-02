@@ -295,8 +295,8 @@ def test_company_that_refuses_interns_is_dropped():
     assert founders.no_interns_reason(c, {}, "ua", "Nous ne proposons pas de stage cette année.") != ""
 
 
-def test_person_without_official_site_is_dropped(settings, sessions):
+def test_person_without_site_is_kept_when_nothing_says_no_interns(settings, sessions):
     page = "<p>Studio Kelapa was founded in 2019 by Camille Durand in Canggu.</p>"
     res = founders.run(settings, sessions, None, model_call=lambda s, u: (_answer(_person(website="")), 0.1, 1, 1, 1),
                        transport=_transport({"https://studiokelapa.example/about": page}))
-    assert not res.kept and "site officiel manquant" in res.rejected[0][1]
+    assert len(res.kept) == 1

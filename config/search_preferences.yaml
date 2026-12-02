@@ -141,3 +141,7 @@ discovery:
         - 'internship "maintenance engineering" "South Africa" OR Kenya OR Egypt'
         - 'internship "supply chain" OR logistics Casablanca OR Lagos OR Nairobi'
         - 'stage "industrie 4.0" OR automatisation Maroc'
+
+# Third-party public feeds read each cycle (1 Dec 2026, the user's request).
+feeds:
+  capstage: true     # github.com/atiamine17-cloud/capstage offres.json (internships abroad, daily)

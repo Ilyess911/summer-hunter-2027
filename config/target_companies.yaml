@@ -245,3 +245,33 @@ companies:
   - {name: Binance, sector: fintech, priority: 3, ats: greenhouse, token: binance, verified: 2026-11-22}
   - {name: OKX, sector: fintech, priority: 3, ats: greenhouse, token: okx, verified: 2026-11-22, note: "274 listings in SE Asia / Greater China"}
   - {name: Crypto.com, sector: fintech, priority: 3, ats: lever, token: crypto, verified: 2026-11-22}
+  # 1 Dec 2026: from the capstage watchlist, kept only what fits the off-market countries and AI / robotics focus.
+  # (SmartRecruiters boards such as Bosch, Canva and Grab are not added: api.smartrecruiters.com robots.txt
+  # disallows every crawler except LinkedInBot.)
+  - {name: Woven by Toyota, sector: robotics, priority: 1, ats: lever, token: woven-by-toyota, verified: 2026-12-01, note: "Tokyo, mobility and robotics software"}
+  - {name: Coupang, sector: logistics, priority: 2, ats: greenhouse, token: coupang, verified: 2026-12-01, note: "Seoul, automated fulfilment"}
+  - {name: Zoox, sector: robotics, priority: 2, ats: lever, token: zoox, verified: 2026-12-01}
+  - {name: Waymo, sector: robotics, priority: 2, ats: greenhouse, token: waymo, verified: 2026-12-01}
+  - {name: Nuro, sector: robotics, priority: 2, ats: greenhouse, token: nuro, verified: 2026-12-01}
+  - {name: Point72, sector: fintech, priority: 3, ats: greenhouse, token: point72, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: One Acre Fund, sector: enterprise_tech, priority: 3, ats: greenhouse, token: oneacrefund, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Wave Mobile Money, sector: fintech, priority: 3, ats: greenhouse, token: wavemm1, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: KnowBe4, sector: enterprise_saas, priority: 3, ats: greenhouse, token: knowbe4, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Luno, sector: fintech, priority: 3, ats: greenhouse, token: luno, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: HubSpot, sector: enterprise_saas, priority: 3, ats: greenhouse, token: hubspotjobs, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Airbnb, sector: enterprise_tech, priority: 3, ats: greenhouse, token: airbnb, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Duolingo, sector: enterprise_tech, priority: 3, ats: greenhouse, token: duolingo, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Squarespace, sector: enterprise_saas, priority: 3, ats: greenhouse, token: squarespace, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Pinterest, sector: enterprise_tech, priority: 3, ats: greenhouse, token: pinterest, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Typeform, sector: enterprise_saas, priority: 3, ats: greenhouse, token: typeform, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Coinbase, sector: fintech, priority: 3, ats: greenhouse, token: coinbase, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Reddit, sector: enterprise_tech, priority: 3, ats: greenhouse, token: reddit, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Riot Games, sector: enterprise_tech, priority: 3, ats: greenhouse, token: riotgames, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Roblox, sector: enterprise_tech, priority: 3, ats: greenhouse, token: roblox, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Discord, sector: enterprise_tech, priority: 3, ats: greenhouse, token: discord, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Twitch, sector: enterprise_tech, priority: 3, ats: greenhouse, token: twitch, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Epic Games, sector: enterprise_tech, priority: 3, ats: greenhouse, token: epicgames, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Scopely, sector: enterprise_tech, priority: 3, ats: greenhouse, token: scopely, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Pocket Gems, sector: enterprise_tech, priority: 3, ats: greenhouse, token: pocketgems, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Webflow, sector: enterprise_saas, priority: 3, ats: greenhouse, token: webflow, verified: 2026-12-01, note: "from the capstage list"}
+  - {name: Lyft, sector: logistics, priority: 3, ats: greenhouse, token: lyft, verified: 2026-12-01, note: "from the capstage list"}

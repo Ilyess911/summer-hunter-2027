@@ -391,8 +391,8 @@ def verify(c: Candidate, cfg: dict[str, Any], excluded_countries: set[str], seen
     except Exception as exc:  # noqa: BLE001 - any fetch failure = unverified = dropped
         return Verdict(c, False, f"page source inaccessible ({type(exc).__name__})")
     ok, reason, excerpt = check_page(c, text)
-    if ok and cfg.get("require_website", True) and not c.website.startswith("https://"):
-        ok, reason = False, "site officiel manquant (impossible de vérifier s'il prend des stagiaires)"
+    if ok and not c.website.startswith("https://"):      # the model rarely gives it: look for it ourselves
+        c.website = find_site(c, cfg, user_agent, transport) or ""
     if ok and (why := no_interns_reason(c, cfg, user_agent, text, transport)):
         ok, reason = False, why
     v = Verdict(c, ok, reason, excerpt)
@@ -413,6 +413,42 @@ NO_INTERNS = re.compile(
     r"|no internship (program|programme|position|opportunit)"
     r"|not accepting internship[- ]related (inquiries|enquiries|requests)"
     r"|ne (proposons|propose|prenons|prend|recrutons|recrute) (pas|plus) de stag", re.I)
+def _slugs(company: str) -> list[str]:
+    core = _company_core(company)
+    words = [w for w in re.split(r"[^a-z0-9]+", core) if w]
+    out = ["".join(words), "-".join(words)]
+    if len(words) > 1:
+        out.append(words[0])
+    return list(dict.fromkeys(w for w in out if len(w) >= 3))
+
+
+def find_site(c: Candidate, cfg: dict[str, Any], user_agent: str,
+              transport: httpx.BaseTransport | None = None) -> str | None:
+    """The company's own https site, found by trying <name>.<tld> and keeping one whose page names the company.
+    Plain HTTP, no model, at most a dozen requests."""
+    tlds = {"CH": ["ch", "com", "ai", "io"], "JP": ["com", "co.jp", "jp", "ai"], "KR": ["com", "co.kr", "ai", "io"],
+            "SG": ["com", "sg", "com.sg", "ai", "io"], "AU": ["com.au", "com", "ai", "io"], "CA": ["ca", "com", "ai", "io"]}
+    order = tlds.get(c.country_code, ["com", "ai", "io"])
+    core = _company_core(c.company)
+    resolve = transport is None
+    tried = 0
+    for slug in _slugs(c.company):
+        for tld in order:
+            url = f"https://www.{slug}.{tld}"
+            tried += 1
+            if tried > 12:
+                return None
+            if _safe_url(url, cfg, resolve):
+                continue
+            try:
+                text = fetch_text(url, user_agent, cfg, transport, resolve=resolve)
+            except Exception:  # noqa: BLE001
+                continue
+            if _found(core, normalize_for_match(text)):
+                return url
+    return None
+
+
 SITE_PATHS = ("", "/careers", "/jobs", "/faq", "/careers/faq", "/join-us")
 
 
