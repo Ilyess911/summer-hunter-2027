@@ -10,7 +10,7 @@
 #   /opt/summer-hunter/app -> releases/<commit>   what the services run (root-owned link)
 #   /opt/summer-hunter/shared/.env          secrets (0600), linked into every release
 #   /opt/summer-hunter/data/                database and files (0700), linked into every release
-# Root never runs code from a folder the service user could write. Only files tracked by git are sent.
+# Root never runs code from a folder the service user could write. Only the files of the commit are sent (git archive).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 HOST="${SH_DEPLOY_HOST:-oracle-vps}"
@@ -41,8 +41,8 @@ fi
 COMMIT=$(git rev-parse --short=12 HEAD)
 REL=/opt/summer-hunter/releases/$COMMIT
 ssh "$HOST" "sudo install -d -m 0750 -o root -g summerhunter $REL"
-git ls-files -z | rsync -a --checksum --from0 --files-from=- --chown=root:summerhunter --chmod=Dg-w,Fg-w,o-rwx \
-  --rsync-path="sudo rsync" ./ "$HOST:$REL/"
+# Exactly the files of the commit (git archive), unpacked by root: nothing else from the Mac goes over.
+git archive --format=tar HEAD | ssh "$HOST" "sudo tar -C $REL -xf - --no-same-owner --no-same-permissions && sudo chown -R root:summerhunter $REL && sudo chmod -R g-w,o-rwx $REL"
 
 ssh "$HOST" "sudo bash -s" <<REMOTE
 set -euo pipefail
