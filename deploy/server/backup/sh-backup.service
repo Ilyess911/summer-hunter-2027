@@ -1,0 +1,8 @@
+[Unit]
+Description=Summer Hunter nightly backup (database snapshot + documents)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sh-backup.sh
+Nice=10
+IOSchedulingClass=idle

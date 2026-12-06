@@ -1,0 +1,10 @@
+[Unit]
+Description=Summer Hunter backup at 03:45 Paris time
+
+[Timer]
+OnCalendar=*-*-* 03:45:00 Europe/Paris
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
