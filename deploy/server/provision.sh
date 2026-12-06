@@ -32,7 +32,7 @@ if [ ! -x "/opt/node-$NODE_VERSION/bin/node" ]; then
   rm -f -- "$tarball"
 fi
 ln -sfn "/opt/node-$NODE_VERSION" /opt/node
-/opt/node/bin/corepack enable --install-directory /opt/node/bin pnpm
+PATH=/opt/node/bin:$PATH /opt/node/bin/corepack enable --install-directory /opt/node/bin pnpm
 
 # uv (Python toolchain): pinned release, checksum pinned, never a script piped into a shell.
 if [ "$(/usr/local/bin/uv --version 2>/dev/null | cut -d' ' -f2)" != "$UV_VERSION" ]; then
