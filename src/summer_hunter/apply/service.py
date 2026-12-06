@@ -309,7 +309,7 @@ def _plan(settings, cfg: dict[str, Any], form: ats.Form, docs: dict[str, str | N
             a.extra["fallback"] = applicant.get("school_fallback") or ""
     try:
         facts = facts_block(content, experience_facts(content, verified_skills(settings.config_dir)))
-        ans.fill_with_model(build_provider(settings.llm), answers, facts, info["title"], info["company"], info["posting"])
+        ans.fill_with_model(build_provider(settings.llm, settings, "apply_answers"), answers, facts, info["title"], info["company"], info["posting"])
     except Exception as exc:  # noqa: BLE001 - the model is optional: the user answers instead
         log.warning("auto-apply: model step skipped", extra={"error": str(exc)[:200]})
     return answers
@@ -764,7 +764,7 @@ def _workday_pass(settings, sessions, telegram, state: dict[str, Any], cfg: dict
             return
         try:
             facts = facts_block(content, experience_facts(content, verified_skills(settings.config_dir)))
-            ans.fill_with_model(build_provider(settings.llm), items, facts, state["title"], state["company"],
+            ans.fill_with_model(build_provider(settings.llm, settings, "apply_answers"), items, facts, state["title"], state["company"],
                                 state.get("posting", ""))
         except Exception as exc:  # noqa: BLE001 - optional
             log.warning("workday: model step skipped", extra={"error": str(exc)[:200]})
@@ -850,7 +850,7 @@ def send_account_window(settings, sessions, telegram) -> None:  # noqa: ANN001
         return
     telegram.send_message(settings.telegram_chat_id,
                           "🔑 Fenêtre sécurisée : l'e-mail et le mot de passe utilisés pour créer tes comptes candidat. "
-                          "Le mot de passe va dans le trousseau du Mac, jamais dans ce chat.", [btn])
+                          "Le mot de passe reste sur la machine du bot (jamais dans ce chat).", [btn])
 
 
 def render_workday(state: dict[str, Any]) -> tuple[str, list[list[dict[str, str]]]]:

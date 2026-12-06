@@ -493,12 +493,19 @@ def _default_password_dialog(account: str | None = None, what: str = "Mot de pas
     from summer_hunter.apply import workday
 
     def ask(prompt: str) -> str | None:
+        if sys.platform != "darwin":                  # the server, over ssh: hidden terminal input
+            import getpass
+
+            try:
+                return getpass.getpass(prompt + " : ") or None
+            except (EOFError, KeyboardInterrupt):
+                return None
         script = (f'display dialog "{prompt}" default answer "" with hidden answer with title "Summer Hunter" '
                   'buttons {"Annuler", "Enregistrer"} default button "Enregistrer"')
         r = subprocess.run(["osascript", "-e", script, "-e", "text returned of result"], capture_output=True, text=True)
         return r.stdout.rstrip("\n") if r.returncode == 0 else None
 
-    pw = ask(f"{what}. Il va dans le trousseau du Mac.")
+    pw = ask(f"{what}. Il va dans le fichier protégé du serveur (lisible par le seul service)." if sys.platform != "darwin" else f"{what}. Il va dans le trousseau du Mac.")
     if not pw:
         print("Annulé.")
         return 1
@@ -509,7 +516,7 @@ def _default_password_dialog(account: str | None = None, what: str = "Mot de pas
         print("Les deux saisies diffèrent : rien enregistré.")
         return 1
     workday.keychain_set(account or workday.DEFAULT_ACCOUNT, pw)
-    print("Enregistré dans le trousseau.")
+    print("Enregistré (coffre des mots de passe).")
     return 0
 
 

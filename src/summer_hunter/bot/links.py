@@ -22,7 +22,7 @@ def _local_model(settings):  # noqa: ANN001, ANN202
     from summer_hunter.web.letter import build_provider
 
     try:
-        return build_provider(settings.llm)
+        return build_provider(settings.llm, settings, "posting_parse")
     except LLMError:
         return None
 

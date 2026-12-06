@@ -146,7 +146,61 @@ def account_name(tenant_host: str, email: str) -> str:
     return f"{tenant_host}:{email.lower()}"
 
 
+def _file_backend() -> bool:
+    """macOS: the Keychain. Elsewhere (the Linux server): a JSON file only the service user can read."""
+    import os
+    import sys
+
+    return os.environ.get("SH_SECRET_BACKEND", "keychain" if sys.platform == "darwin" else "file") == "file"
+
+
+def _secrets_path() -> Path:
+    import os
+
+    from summer_hunter.utils.settings import PROJECT_ROOT
+
+    default = Path(os.environ.get("SH_DATA_DIR", str(PROJECT_ROOT / "data"))) / "secrets" / "workday.json"
+    return Path(os.environ.get("SH_SECRETS_FILE", str(default)))
+
+
+def _file_update(change) -> dict[str, str]:  # noqa: ANN001
+    """Read, change and atomically rewrite the secrets file under an exclusive lock; 0700 folder, 0600 file."""
+    import fcntl
+    import json
+    import os
+
+    path = _secrets_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    os.chmod(path.parent, 0o700)
+    lock = os.open(str(path.parent / ".lock"), os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data: dict[str, str] = {}
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8") or "{}")
+        if change is None:
+            return data
+        change(data)
+        tmp = path.with_suffix(".tmp")
+        fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+        os.chmod(path, 0o600)
+        return data
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        os.close(lock)
+
+
 def keychain_get(account: str) -> str | None:
+    if _file_backend():
+        try:
+            return _file_update(None).get(account) or None
+        except (OSError, ValueError):
+            return None
     r = subprocess.run(["security", "find-generic-password", "-s", KEYCHAIN_SERVICE, "-a", account, "-w"],
                        capture_output=True, text=True, check=False)
     if r.returncode != 0:
@@ -162,6 +216,14 @@ def keychain_set(account: str, password: str) -> None:
     """The secret goes through stdin (`security -i`), never in a process argument or an error message."""
     if any(c in password for c in "\"\\\n'") or any(c in account for c in "\"\\\n"):
         raise KeychainError("unsupported character")
+    if _file_backend():
+        try:
+            _file_update(lambda d: d.__setitem__(account, password))
+        except (OSError, ValueError):
+            raise KeychainError("secret store unavailable") from None
+        if keychain_get(account) != password:
+            raise KeychainError("secret store write failed")
+        return
     cmd = f'add-generic-password -U -s {KEYCHAIN_SERVICE} -a "{account}" -w "{password}"\n'
     try:
         r = subprocess.run(["security", "-i"], input=cmd, capture_output=True, text=True, check=False, timeout=20)
@@ -172,6 +234,12 @@ def keychain_set(account: str, password: str) -> None:
 
 
 def keychain_delete(account: str) -> None:
+    if _file_backend():
+        try:
+            _file_update(lambda d: d.pop(account, None))
+        except (OSError, ValueError):
+            pass
+        return
     subprocess.run(["security", "delete-generic-password", "-s", KEYCHAIN_SERVICE, "-a", account],
                    capture_output=True, text=True, check=False)
 

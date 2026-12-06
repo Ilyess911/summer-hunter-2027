@@ -122,10 +122,35 @@ class LetterResult:
     attempts: int = 0
 
 
-def build_provider(cfg: dict[str, Any]) -> LLMProvider:
+_SESSIONS: dict[str, Any] = {}
+
+
+def _sessions_for(database_url: str):  # noqa: ANN202
+    from summer_hunter.database.migrations import init_db, make_engine
+
+    if database_url not in _SESSIONS:
+        _SESSIONS[database_url] = init_db(make_engine(database_url))
+    return _SESSIONS[database_url]
+
+
+def build_provider(cfg: dict[str, Any], settings=None, purpose: str = "cover_letter") -> LLMProvider:  # noqa: ANN001
+    """The model behind letters, form answers and message rewrites (llm.yaml `letters`).
+
+    ollama: local and free. anthropic: Claude, paid, so it needs `settings` (key and database) and every call
+    goes through the daily and monthly caps and is recorded in llm_usage under `purpose`."""
     c = cfg.get("letters", {}) or {}
-    if c.get("provider", "ollama") != "ollama":
-        raise LLMError("only the local Ollama provider is configured for cover letters")
+    choice = c.get("provider", "ollama")
+    if choice == "anthropic":
+        if settings is None or not settings.anthropic_api_key:
+            raise LLMError("letters.provider is anthropic but no ANTHROPIC_API_KEY is set")
+        from summer_hunter.cv_builder.application_email import BudgetedProvider
+        from summer_hunter.integrations.anthropic_client import AnthropicProvider
+
+        inner = AnthropicProvider(settings.anthropic_api_key, c.get("model", "claude-opus-5-5"), c.get("effort", "low"),
+                                  bool(cfg.get("refusal_fallback", True)), timeout=float(c.get("timeout", 180)))
+        return BudgetedProvider(inner, _sessions_for(settings.database_url), cfg, purpose=purpose)
+    if choice != "ollama":
+        raise LLMError(f"unknown letters provider {choice}")
     return OllamaProvider(c.get("model", "qwen2.5:14b"), c.get("url", "http://127.0.0.1:11434"), float(c.get("temperature", 0.4)))
 
 
@@ -534,7 +559,7 @@ def run_letter_job(settings, sessions, telegram, opp_id: int, revision: str | No
             if prev_file.exists():
                 previous = json.loads(prev_file.read_text(encoding="utf-8")).get("paragraphs")
         try:
-            result = generate_letter(settings.config_dir, out_root, build_provider(settings.llm), settings.llm, opp_id,
+            result = generate_letter(settings.config_dir, out_root, build_provider(settings.llm, settings, "cover_letter"), settings.llm, opp_id,
                                      revision=revision, previous=previous, **args)
         except LLMError as exc:
             telegram.send_message(chat, f"Lettre impossible : {exc}")

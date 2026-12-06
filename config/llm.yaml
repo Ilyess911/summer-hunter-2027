@@ -26,10 +26,16 @@ pricing:
   claude-haiku-5-5: {input: 0.10, output: 0.50}
 default_pricing: {input: 4.00, output: 20.00}
 
-# Cover letters: generated locally with Ollama (free, nothing leaves the Mac).
+# Cover letters (and the other small model tasks).
+# Since the move to the Oracle server (Dec 2026, user's choice) this is Claude: the server has no room for a
+# local model. Also used for form answers, message rewrites and pasted postings. PAID: every call goes
+# through daily_budget_usd and monthly_budget_usd above and is recorded in llm_usage. Local fallback:
+# provider ollama + model qwen2.5:14b.
 letters:
-  provider: ollama
-  model: qwen2.5:14b
+  provider: anthropic
+  model: claude-opus-5-5
+  effort: low
+  timeout: 180
   url: http://127.0.0.1:11434
   temperature: 0.4
   max_attempts: 3

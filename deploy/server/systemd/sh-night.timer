@@ -1,0 +1,10 @@
+[Unit]
+Description=Summer Hunter nightly collection (00:05 and 06:00 Paris time)
+
+[Timer]
+OnCalendar=*-*-* 00:05:00 Europe/Paris
+OnCalendar=*-*-* 06:00:00 Europe/Paris
+Persistent=true
+
+[Install]
+WantedBy=timers.target

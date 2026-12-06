@@ -1,0 +1,45 @@
+[Unit]
+Description=Summer Hunter OS web app (127.0.0.1:3100, tailnet only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=summerhunter
+Group=summerhunter
+Environment=HOME=/opt/summer-hunter
+Environment=TZ=Europe/Paris
+Environment=PATH=/opt/summer-hunter/app/.venv/bin:/opt/node/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=SH_DATA_DIR=/opt/summer-hunter/data
+Environment=SH_SECRET_BACKEND=file
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/summer-hunter/data /opt/summer-hunter/.cache /opt/summer-hunter/.local
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+AmbientCapabilities=
+ExecStart=/opt/node/bin/node /opt/summer-hunter/app/apps/web/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100
+WorkingDirectory=/opt/summer-hunter/app/apps/web
+Environment=SH_API_URL=http://127.0.0.1:8800
+Environment=NODE_ENV=production
+ReadWritePaths=/opt/summer-hunter/releases
+Restart=always
+RestartSec=10
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

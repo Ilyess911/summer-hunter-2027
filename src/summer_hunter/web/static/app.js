@@ -252,7 +252,7 @@ async function openAccount() {
   dlg.className = "ap-modal"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true");
   dlg.innerHTML = `<form class="ap-sheet" autocomplete="off">
       <h3>Comptes créés pour toi</h3>
-      <p class="x">Utilisés quand un site demande un compte (Workday). Le mot de passe reste dans le trousseau du Mac : il n'est jamais réaffiché ni envoyé dans le chat.</p>
+      <p class="x">Utilisés quand un site demande un compte (Workday). Le mot de passe reste sur le serveur, lisible par le seul service : il n'est jamais réaffiché ni envoyé dans le chat.</p>
       <label>E-mail<input type="email" name="email" autocomplete="email" required value="${esc(cur.email || "")}"></label>
       <label>Mot de passe ${cur.password_set ? "<em>(déjà enregistré ✓, laisse vide pour le garder)</em>" : "<em>(sinon, un mot de passe différent est généré par site)</em>"}
         <input type="password" name="pw" autocomplete="off" minlength="8"></label>

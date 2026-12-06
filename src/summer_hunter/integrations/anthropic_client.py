@@ -40,6 +40,20 @@ class NullProvider(LLMProvider):
         raise LLMError("LLM disabled")
 
 
+def strict_schema(schema: Any) -> Any:
+    """Copy of a JSON schema with `additionalProperties: false` on every object, which structured outputs require
+    (schemas written for the local model often leave it out)."""
+    if isinstance(schema, list):
+        return [strict_schema(s) for s in schema]
+    if not isinstance(schema, dict):
+        return schema
+    out = {k: ({name: strict_schema(sub) for name, sub in v.items()} if k in ("properties", "$defs", "definitions")
+               and isinstance(v, dict) else strict_schema(v)) for k, v in schema.items()}
+    if out.get("type") == "object" or isinstance(out.get("properties"), dict):
+        out.setdefault("additionalProperties", False)
+    return out
+
+
 class AnthropicProvider(LLMProvider):
     """Claude via the official SDK, with structured JSON output (`output_config.format`)."""
 
@@ -67,7 +81,7 @@ class AnthropicProvider(LLMProvider):
                 max_tokens=max_tokens,
                 system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                 messages=[{"role": "user", "content": user}],
-                output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": schema}},
+                output_config={"effort": self.effort, "format": {"type": "json_schema", "schema": strict_schema(schema)}},
                 **kwargs,
             )
         except a.BadRequestError as exc:

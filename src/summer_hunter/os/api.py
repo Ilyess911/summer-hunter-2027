@@ -339,7 +339,7 @@ def create_app(settings: Settings, sessions: sessionmaker[Session], hosted: bool
                 o = s.get(Opportunity, opp_id)
                 args = dict(company=o.company_name, title=o.title, location=o.location_text, description=o.description_text or "",
                             recipient=recipient_for(Repository(s).contacts(o.id)), job_family=o.job_family)
-            generate_letter(settings.config_dir, settings.data_dir / "applications", build_provider(settings.llm), settings.llm,
+            generate_letter(settings.config_dir, settings.data_dir / "applications", build_provider(settings.llm, settings, "cover_letter"), settings.llm,
                             opp_id, **args)
             state = "ready"
         except Exception:  # noqa: BLE001 - reported to the UI through the job state

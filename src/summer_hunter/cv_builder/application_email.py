@@ -421,10 +421,11 @@ def signature_html(text: str) -> str:
 
 class BudgetedProvider(LLMProvider):
     """Wraps a paid provider: refuses a call once today's spend (Europe/Paris) reaches the daily cap, and records
-    every call with its real cost in llm_usage (purpose 'application_email')."""
+    every call with its real cost in llm_usage (purpose 'application_email' unless told otherwise)."""
 
-    def __init__(self, inner: LLMProvider, sessions, llm_cfg: dict[str, Any], timezone: str = "Europe/Paris") -> None:  # noqa: ANN001
-        self.inner, self.sessions, self.cfg, self.tz = inner, sessions, llm_cfg, timezone
+    def __init__(self, inner: LLMProvider, sessions, llm_cfg: dict[str, Any], timezone: str = "Europe/Paris",  # noqa: ANN001
+                 purpose: str = "application_email") -> None:
+        self.inner, self.sessions, self.cfg, self.tz, self.purpose = inner, sessions, llm_cfg, timezone, purpose
         self.name, self.model = inner.name, inner.model
 
     def _today(self) -> str:
@@ -472,7 +473,7 @@ class BudgetedProvider(LLMProvider):
             raise
         finally:
             with self.sessions() as s:
-                s.add(LLMUsage(local_date=self._today(), provider=self.name, model=self.model, purpose="application_email",
+                s.add(LLMUsage(local_date=self._today(), provider=self.name, model=self.model, purpose=self.purpose,
                                input_tokens=resp.input_tokens if resp else 0, output_tokens=resp.output_tokens if resp else 0,
                                cost_usd=self.cost(resp.input_tokens, resp.output_tokens) if resp else 0.0, outcome=outcome))
                 s.commit()

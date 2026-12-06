@@ -1,0 +1,37 @@
+[Unit]
+Description=Summer Hunter: pull queued agent reports from the relay
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=summerhunter
+Group=summerhunter
+WorkingDirectory=/opt/summer-hunter/app
+Environment=HOME=/opt/summer-hunter
+Environment=TZ=Europe/Paris
+Environment=PATH=/opt/summer-hunter/app/.venv/bin:/opt/node/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=SH_DATA_DIR=/opt/summer-hunter/data
+Environment=SH_SECRET_BACKEND=file
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/summer-hunter/data /opt/summer-hunter/.cache /opt/summer-hunter/.local
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+AmbientCapabilities=
+ExecStart=/opt/summer-hunter/app/.venv/bin/summer-hunter relay-sync
+TimeoutStartSec=90

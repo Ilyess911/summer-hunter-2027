@@ -1,6 +1,6 @@
 """Mini App API for auto-apply: is this offer supported, start it, and the account e-mail / password for new accounts.
 
-The password is write-only: it goes to the macOS Keychain and is never sent back (the page only learns it is set).
+The password is write-only: it goes to the secret store (macOS Keychain, or a 0600 file on the server) and is never sent back (the page only learns it is set).
 """
 
 from __future__ import annotations

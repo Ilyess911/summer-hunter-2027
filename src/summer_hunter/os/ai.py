@@ -23,7 +23,7 @@ def rewrite(settings, base: OutreachMessage, contact, opp, app, evidence, intera
 
     limit = ("at most 250 characters" if base.kind == "connection_request"
              else "30 to 70 words" if base.kind in msg.FOLLOW_KINDS else "60 to 110 words")
-    provider = build_provider(settings.llm)
+    provider = build_provider(settings.llm, settings, "message_rewrite")
     schema = {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]}
     try:
         resp = provider.complete_json("You edit short professional messages without adding facts.",
@@ -45,5 +45,5 @@ def rewrite(settings, base: OutreachMessage, contact, opp, app, evidence, intera
     if not draft.validation["ok"]:
         return None
     return OutreachMessage(contact_id=base.contact_id, opportunity_id=base.opportunity_id, kind=base.kind, variant=base.variant,
-                           text=text, generator=f"ollama:{getattr(provider, 'model', 'local')}", evidence_refs=base.evidence_refs,
+                           text=text, generator=f"{getattr(provider, 'name', 'ollama')}:{getattr(provider, 'model', 'local')}", evidence_refs=base.evidence_refs,
                            validation=draft.validation, personalization=base.personalization)
