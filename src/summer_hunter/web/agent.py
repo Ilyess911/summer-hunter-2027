@@ -305,7 +305,7 @@ def routes(settings, sessions: sessionmaker[Session], telegram=None) -> list[Rou
         code, payload, notice = await asyncio.to_thread(create_application, data)
         if notice:
             await asyncio.to_thread(notify, notice)
-        log.info("agent create", extra={"status": code, "created": payload.get("created"), "id": payload.get("id")})
+        log.info("agent create", extra={"status": code, "was_created": payload.get("created"), "id": payload.get("id")})
         return reply(payload, code)
 
     return [Route("/agent/v1/applications", applications_route, methods=["GET", "POST"]),
