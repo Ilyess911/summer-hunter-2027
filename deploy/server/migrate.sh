@@ -43,8 +43,13 @@ echo "1/5 stopping the Mac services"
 for label in $LABELS; do
   launchctl bootout "gui/$uid/com.summerhunter.$label" 2>/dev/null || true
 done
-sleep 3
-if pgrep -f "summer-hunter (bot|web|night|relay-sync|--quiet os serve)" >/dev/null; then
+PATTERN="summer-hunter-2027/(\.venv/bin/summer-hunter|scripts/os-dev\.sh|apps/web/node_modules)|uv run summer-hunter"
+for _ in $(seq 20); do pgrep -f "$PATTERN" >/dev/null || break; sleep 1; done
+if pgrep -f "$PATTERN" >/dev/null; then              # leftovers of the CRM dev server (children of os-dev.sh)
+  pkill -TERM -f "$PATTERN" || true
+  for _ in $(seq 10); do pgrep -f "$PATTERN" >/dev/null || break; sleep 1; done
+fi
+if pgrep -f "$PATTERN" >/dev/null; then
   echo "a Summer Hunter process is still running on the Mac: stop it, then run again" >&2
   exit 1
 fi
